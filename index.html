@@ -7976,14 +7976,14 @@ function _hcData(){
   defs.forEach(function(s){cnt[s.id]={};ln[s.id]={};});
   function ids(no){return defs.filter(function(s){return s.match(no);}).map(function(s){return s.id;});}
   (typeof expanded==='function'?expanded():[]).forEach(function(i){
-    if(S(i.eq.name)!=='HFNC'||!i.borrow||i.status==='PENDING'||i.status==='CANCELLED')return;
+    if(['HFNC','BiPAP','BIPAP'].indexOf(S(i.eq.name))===-1||!i.borrow||i.status==='PENDING'||i.status==='CANCELLED')return;   // 10 ธ.ค. 2569: รวม BiPAP (เครื่อง HFNC set ที่ถูกย้ายไปใช้โหมด BiPAP ยังนับเป็นการใช้ set เดิม)
     var ld=S(i.loan.LoanDate).slice(0,10);if(!_isYmd(ld))return;
     var b=ids(S(i.borrow.EquipmentNo).trim());if(!b.length)return;
     if(!first||ld<first)first=ld;
     b.forEach(function(k){ln[k][ld]=(ln[k][ld]||0)+1;});
   });
   u.recs.forEach(function(r){
-    if(r.eq!=='HFNC')return;var b=ids(r.no);if(!b.length)return;
+    if(['HFNC','BiPAP','BIPAP'].indexOf(r.eq)===-1)return;var b=ids(r.no);if(!b.length)return;   // รวม BiPAP เช่นเดียวกับด้านบน
     var e=r.rd||u.t;if(e>u.t)e=u.t;
     for(var d=(r.ld<'2000-01-01'?'2000-01-01':r.ld);d<=e;d=_ymdAdd(d,1)){b.forEach(function(k){cnt[k][d]=(cnt[k][d]||0)+1;});}
   });
@@ -9970,7 +9970,7 @@ async function renderSum(r){
     var unknownMachines={};
 
     expanded().forEach(function(item){
-      if(S(item.eq.name)!=='HFNC')return;
+      if(['HFNC','BiPAP','BIPAP'].indexOf(S(item.eq.name))===-1)return;   // 10 ธ.ค. 2569: รวม BiPAP
       if(!item.borrow)return;
       if(item.status==='PENDING'||item.status==='CANCELLED')return;
       // filter ช่วงเวลา
@@ -10096,7 +10096,7 @@ async function renderSum(r){
     // ป้ายช่วงข้อมูล — เกณฑ์เดียวกับ _buildHfncSetHtml (HFNC, มีบันทึกยืม, ไม่ใช่รอบันทึก/ยกเลิก, ตามวันยืม)
     var _hS='',_hE='';
     expanded().forEach(function(item){
-      if(S(item.eq.name)!=='HFNC'||!item.borrow||item.status==='PENDING'||item.status==='CANCELLED')return;
+      if(['HFNC','BiPAP','BIPAP'].indexOf(S(item.eq.name))===-1||!item.borrow||item.status==='PENDING'||item.status==='CANCELLED')return;   // รวม BiPAP ให้ตรงกับ _buildHfncSetHtml
       var ld=item.loan.LoanDate||'';if(!ld||(ds&&ld<ds)||(de&&ld>de))return;
       if(!_hS||ld<_hS)_hS=ld;if(ld>_hE)_hE=ld;
     });
@@ -10130,7 +10130,7 @@ async function renderSum(r){
   var _hfncSetHtml='<div class="card" data-sec="hfncSet">'
     +'<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">'
       +'<div><div class="ctitle" style="margin:0">💨 การใช้ HFNC set แยกตามยี่ห้อ/รุ่น'
-        +'<span style="font-size:10px;color:var(--mu);font-weight:400;text-transform:none;letter-spacing:0;margin-left:8px">ไม่รวม HFNC transfer</span>'
+        +'<span style="font-size:10px;color:var(--mu);font-weight:400;text-transform:none;letter-spacing:0;margin-left:8px">รวม BiPAP · ไม่รวม HFNC transfer</span>'
       +'</div>'+'<div id="hfncRngChip" class="rng-chip-line" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px"></div></div>'
       +_secBtns('hfncSet')+'<button id="hfncDetailBtn" onclick="(function(){var p=document.getElementById(\'hfncDetailPane\');var b=document.getElementById(\'hfncDetailBtn\');if(p&&p.style.display===\'none\'){p.style.display=\'block\';b.textContent=\'▲ ซ่อนรายละเอียด\';}else if(p){p.style.display=\'none\';b.textContent=\'▼ ดูรายละเอียด\';}})();" class="btn bg sm" style="font-size:11px">▼ ดูรายละเอียด</button>'
     +'</div>'
@@ -12219,7 +12219,7 @@ function _patchHfncSetMatcher(sets){
     SET_DEFS.forEach(function(s){setStats[s.id]={machines:{},totalLoans:0,activeNow:0};});
     var unknownMachines={};
     expanded().forEach(function(item){
-      if(S(item.eq.name)!=='HFNC')return;
+      if(['HFNC','BiPAP','BIPAP'].indexOf(S(item.eq.name))===-1)return;   // 10 ธ.ค. 2569: รวม BiPAP
       if(!item.borrow)return;
       if(item.status==='PENDING'||item.status==='CANCELLED')return;
       var ld=item.loan.LoanDate||'';
