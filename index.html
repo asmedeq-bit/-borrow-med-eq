@@ -12357,7 +12357,7 @@ function rebuildEqCards(){
   if(typeof _loanUpdateSummary==='function')_loanUpdateSummary();
 }
 function rebuildEqSelects(){
-  ['allEq','recEq','dailyFilter','addLoanEq','admBorEq'].forEach(function(id){
+  ['allEq','recEq','dailyFilter','addLoanEq','admBorEq','sumEq','secBarEq','secDayEq','secAvgEq','secOvEq','secEqdEq','secAllEq'].forEach(function(id){   // 17 ธ.ค. 2569: เพิ่ม 7 dropdown หน้าสถิติที่เดิมไม่ถูก refresh ตอนแก้ไขรายการเครื่องมือ (ต้อง reload หน้าถึงจะเห็นของใหม่)
     var el=document.getElementById(id);if(!el)return;
     var v=el.value;var firstOpt=el.options[0]?el.options[0].outerHTML:'';
     el.innerHTML=firstOpt;
