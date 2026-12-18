@@ -54,7 +54,7 @@ body{font-family:var(--fn);background:var(--bg);color:var(--tx);min-height:100vh
 .fg{display:flex;flex-direction:column;gap:3px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
 label{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.4px}
-input,select,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:5px;padding:7px 9px;color:var(--tx);font-family:var(--fn);font-size:13px;transition:border .15s;width:100%}
+input,select,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:5px;padding:7px 9px;color:var(--tx);font-family:var(--fn);font-size:13px;font-weight:500;line-height:1.7;transition:border .15s;width:100%}   /* 18 ธ.ค. 2569 (รอบ 2): เพิ่ม line-height เป็น 1.7 (กันตัดขาดเผื่อ cache เก่า) + font-weight:500 (เส้นวรรณยุกต์หนาขึ้น อ่านง่ายขึ้น) */
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac)}
 input[type=date]{position:relative;padding-right:36px;cursor:pointer;color-scheme:dark;max-width:100%;box-sizing:border-box;-webkit-appearance:none;min-width:0}
 input[type=date]::-webkit-calendar-picker-indicator{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:20px;height:20px;cursor:pointer;opacity:1;filter:invert(1) sepia(1) saturate(5) hue-rotate(175deg) brightness(1.2);background-color:transparent}
