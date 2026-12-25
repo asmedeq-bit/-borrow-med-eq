@@ -2802,6 +2802,7 @@ function toggleTheme(){
   /* §PF-HME-HIDE (24 ธ.ค. 2569): แถวที่ถูกซ่อมในตาราง สรุปเครื่องมือแพทย์ = ทำให้ว่าง ไม่ลบแถว (ความสูงบล็อกไม่เปลี่ยน) */
   tr.pf-hme-off td{opacity:.3}
   select[id^="pfHmePick"]{max-width:100%}
+  select[id^="pfHmePick"] option{background:#fff;color:#111}   /* รายการใน dropdown (จอคอม): พื้นขาวตัวดำ ไม่ให้ชนกับกฎกลาง select option{background:var(--s1)} ที่เป็นพื้นเข้ม */
   @media print{
     tr.pf-hme-off td,tr.pf-hme-off select{color:transparent!important;opacity:1}
     select[id^="pfHmePick"]{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:none;padding:0}
