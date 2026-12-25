@@ -2799,6 +2799,14 @@ function toggleTheme(){
   .pf-blkrz{position:absolute;top:0;width:10px;margin-left:-5px;height:100%;cursor:col-resize;pointer-events:auto;z-index:60}
   .pf-blkrz:hover,.pf-blkrz.dragging{background:rgba(220,38,38,.35)}
   @media print{#pfBlockResizers{display:none!important}}
+  /* §PF-HME-HIDE (24 ธ.ค. 2569): แถวที่ถูกซ่อมในตาราง สรุปเครื่องมือแพทย์ = ทำให้ว่าง ไม่ลบแถว (ความสูงบล็อกไม่เปลี่ยน) */
+  tr.pf-hme-off td{opacity:.3}
+  select[id^="pfHmePick"]{max-width:100%}
+  @media print{
+    tr.pf-hme-off td,tr.pf-hme-off select{color:transparent!important;opacity:1}
+    select[id^="pfHmePick"]{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:none;padding:0}
+    select[id^="pfHmePick"].pf-pick-empty{color:transparent!important}
+  }
   /* ไฮไลต์แถว: คลิกเลขลำดับเพื่อเลือกสี */
   #pg-print .pf-sheet:first-child #pfFront td.rn{cursor:pointer;position:relative}
   #pg-print .pf-sheet:first-child #pfFront td.rn:hover{outline:2px solid #0284c7;outline-offset:-2px}
@@ -2992,17 +3000,18 @@ function toggleTheme(){
           <tr><td class="tl" contenteditable>Syringe pump</td><td contenteditable id="pfTot6"></td><td contenteditable id="pfRep6"></td><td contenteditable id="pfDis6"></td><td contenteditable id="pfDept6"></td><td contenteditable id="pfLoan6"></td><td contenteditable id="pfRem6"></td><td contenteditable></td></tr>
           <tr><td class="tl" contenteditable>Enteral Feeding pump</td><td contenteditable id="pfTot7"></td><td contenteditable id="pfRep7"></td><td contenteditable id="pfDis7"></td><td contenteditable id="pfDept7"></td><td contenteditable id="pfLoan7"></td><td contenteditable id="pfRem7"></td><td contenteditable></td></tr>
           <tr><td class="tl" contenteditable>PCA</td><td contenteditable id="pfTot8"></td><td contenteditable id="pfRep8"></td><td contenteditable id="pfDis8"></td><td contenteditable id="pfDept8"></td><td contenteditable id="pfLoan8"></td><td contenteditable id="pfRem8"></td><td contenteditable></td></tr>
-          <tr><td class="tl" contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
-          <tr><td class="tl" contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
-          <tr><td class="tl" contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
-          <tr><td class="tl" contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
-          <tr><td class="tl" contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+          <tr><td class="tl" contenteditable>Intermittent Pneumatic Compression</td><td contenteditable id="pfTot10"></td><td contenteditable id="pfRep10"></td><td contenteditable id="pfDis10"></td><td contenteditable id="pfDept10"></td><td contenteditable id="pfLoan10"></td><td contenteditable id="pfRem10"></td><td contenteditable></td></tr>   <!-- 24 ธ.ค. 2569: เติมแถวว่างเดิม ไม่เพิ่มแถวใหม่ (กันกระทบ rowspan/ความสูง 3 บล็อก) -->
+          <tr><td class="tl"><select id="pfHmePick0" onchange="pfHmePickChange(0,this.value)" style="width:100%;background:transparent;border:none;color:inherit;font:inherit;cursor:pointer"></select></td><td contenteditable id="pfTot11"></td><td contenteditable id="pfRep11"></td><td contenteditable id="pfDis11"></td><td contenteditable id="pfDept11"></td><td contenteditable id="pfLoan11"></td><td contenteditable id="pfRem11"></td><td contenteditable></td></tr>   <!-- 24 ธ.ค. 2569 รอบ 2: dropdown เลือกชนิดเครื่องมือเอง sync ส่วนกลาง -->
+          <tr><td class="tl"><select id="pfHmePick1" onchange="pfHmePickChange(1,this.value)" style="width:100%;background:transparent;border:none;color:inherit;font:inherit;cursor:pointer"></select></td><td contenteditable id="pfTot12"></td><td contenteditable id="pfRep12"></td><td contenteditable id="pfDis12"></td><td contenteditable id="pfDept12"></td><td contenteditable id="pfLoan12"></td><td contenteditable id="pfRem12"></td><td contenteditable></td></tr>   <!-- 24 ธ.ค. 2569 รอบ 2: dropdown เลือกชนิดเครื่องมือเอง sync ส่วนกลาง -->
+          <tr><td class="tl"><select id="pfHmePick2" onchange="pfHmePickChange(2,this.value)" style="width:100%;background:transparent;border:none;color:inherit;font:inherit;cursor:pointer"></select></td><td contenteditable id="pfTot13"></td><td contenteditable id="pfRep13"></td><td contenteditable id="pfDis13"></td><td contenteditable id="pfDept13"></td><td contenteditable id="pfLoan13"></td><td contenteditable id="pfRem13"></td><td contenteditable></td></tr>   <!-- 24 ธ.ค. 2569 รอบ 2: dropdown เลือกชนิดเครื่องมือเอง sync ส่วนกลาง -->
+          <tr><td class="tl"><select id="pfHmePick3" onchange="pfHmePickChange(3,this.value)" style="width:100%;background:transparent;border:none;color:inherit;font:inherit;cursor:pointer"></select></td><td contenteditable id="pfTot14"></td><td contenteditable id="pfRep14"></td><td contenteditable id="pfDis14"></td><td contenteditable id="pfDept14"></td><td contenteditable id="pfLoan14"></td><td contenteditable id="pfRem14"></td><td contenteditable></td></tr>   <!-- 24 ธ.ค. 2569 รอบ 2: dropdown เลือกชนิดเครื่องมือเอง sync ส่วนกลาง -->
           </tbody>
         </table>
         <div id="pfColResizersSum2"></div>
         <div class="pf-rowbtns" style="margin-top:4px;display:flex;gap:6px">
           <button style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;font-size:12px;font-weight:700;border-radius:6px;border:1px solid #10b981;background:#e6f7f1;color:#0a6b4f;cursor:pointer" onclick="pfSumAdd('hme')" title="เพิ่มแถวท้ายตารางนี้ (สรุปเครื่องมือแพทย์)">＋ เพิ่มแถว</button>
           <button style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;font-size:12px;font-weight:700;border-radius:6px;border:1px solid #ef4444;background:#fdecec;color:#a12a2a;cursor:pointer" onclick="pfSumDel('hme')" title="ลบแถวท้ายตารางนี้ (สรุปเครื่องมือแพทย์)">－ ลดแถว</button>
+          <button style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;font-size:12px;font-weight:700;border-radius:6px;border:1px solid #0284c7;background:#e8f4fd;color:#0b5a8a;cursor:pointer" onclick="pfHmeHideOpen()" title="ซ่อน/แสดงแถวในตาราง สรุปเครื่องมือแพทย์ (ซ่อน = แถวว่าง ไม่พิมพ์ข้อความ)">👁 ซ่อน/แสดงแถว</button>
         </div>
         </div>
 
@@ -3064,6 +3073,18 @@ function toggleTheme(){
         <button class="btn bp" onclick="pfDeptSave()" style="flex:1">💾 บันทึก</button>
         <button class="btn bg" onclick="pfDeptReset()">↺ คืนค่าเริ่มต้น</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ── §PF-HME-HIDE: ซ่อน/แสดงแถวตาราง สรุปเครื่องมือแพทย์ ── -->
+  <div id="pfHmeHideModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9500;align-items:center;justify-content:center;padding:20px">
+    <div style="background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:20px;max-width:420px;width:100%;max-height:88vh;overflow:auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="font-size:16px;font-weight:700;color:var(--tx)">👁 ซ่อน/แสดงแถว</div>
+        <button class="btn bg sm" onclick="pfHmeHideClose()">✕ ปิด</button>
+      </div>
+      <div style="font-size:12px;color:var(--mu);margin-bottom:12px;line-height:1.6">ติ๊กออก = ซ่อนแถวนั้น (แถวยังอยู่ แต่เป็นช่องว่าง ไม่พิมพ์ชื่อและตัวเลข) · มีผลทันทีและใช้ร่วมกันทุกเครื่อง</div>
+      <div id="pfHmeHideList"></div>
     </div>
   </div>
 
@@ -5812,7 +5833,7 @@ function _injectErrorLogTab(){
 // เหมือนเดิมโดยไม่กระทบการทำงาน (loadConfig/saveConfig จะ fail แบบเงียบๆ)
 // ════════════════════════════════════════════════════════════
 var _CFG_TABLE='app_settings';
-var _CFG_KEYS=['depts','eql','accs','staff','eqnums','retremarks','inventory','hfncset','hfnc_rules','dept_disabled','eql_disabled','retremarks_disabled','retremarks_needdetail','circuit_alert','new_loan_alert','pf_layout_prefs','loan_form_visible'];
+var _CFG_KEYS=['depts','eql','accs','staff','eqnums','retremarks','inventory','hfncset','hfnc_rules','dept_disabled','eql_disabled','retremarks_disabled','retremarks_needdetail','circuit_alert','new_loan_alert','pf_layout_prefs','loan_form_visible','pf_hme_picks','pf_hme_hidden'];   // 24 ธ.ค. 2569 รอบ 2: pf_hme_picks = 4 ชนิดเครื่องมือที่เลือกใส่แถวว่างตาราง สรุปเครื่องมือแพทย์
 
 async function loadConfig(){
   try{
@@ -13484,6 +13505,7 @@ function pfFillSummary(data){
     var el=document.getElementById('pfSumVol'+i);
     if(el)el.textContent=count[i];   // แสดง 0 ตรงๆ เมื่อนับได้ 0 จริง (ข้อมูลจากระบบ ไม่ใช่ช่องกรอกมือ จึงปลอดภัย)
   }
+  if(typeof pfHmeRenderPicks==='function')pfHmeRenderPicks();
   pfFillHmeAll();
 }
 // ── ดึงยอด Total/ซ่อม/รอจำหน่าย/For Dept Use/ยืม/คงเหลือ ใส่ตาราง
@@ -13500,35 +13522,118 @@ var PF_HME_ROWS=[
   {num:5,invName:'Infusion pump for chemo'},   // ป้ายในตาราง "Infusion for chemo" ชื่อคลังจริงมี "pump" ด้วย
   {num:6,invName:'Syringe pump'},
   {num:7,invName:'Enteral feeding pump'},
-  {num:8,invName:'PCA'}
+  {num:8,invName:'PCA'},
+  {num:10,invName:'Intermittent Pneumatic Compression'}   // 24 ธ.ค. 2569: ใช้แถวว่างเดิมในตาราง ไม่ได้เพิ่ม <tr> ใหม่
 ];
+function _pfFillHmeOne(num,invName,onLoanMap){
+  var setTxt=function(suffix,val){var el=document.getElementById('pf'+suffix+num);if(el)el.textContent=val;};
+  if(!invName){['Tot','Rep','Dis','Dept','Loan','Rem'].forEach(function(s){setTxt(s,'');});return;}
+  var units=(window._EQ_UNITS&&window._EQ_UNITS[invName])||[];
+  if(!units.length){
+    ['Tot','Rep','Dis','Dept','Loan','Rem'].forEach(function(s){setTxt(s,'');});   // ไม่พบในทะเบียน → เว้นว่าง ไม่เดา
+    return;
+  }
+  var repair=0,dispose=0,dept=0,vacant=0;
+  units.forEach(function(u){
+    if(u.status==='ซ่อม')repair++;
+    else if(u.status==='รอจำหน่าย')dispose++;
+    else if(u.status==='ใช้ประจำแผนก')dept++;
+    else if(u.status==='ว่าง')vacant++;
+  });
+  var total=units.length-vacant;
+  var onLoan=(onLoanMap&&onLoanMap[invName])||0;
+  var active=total-repair-dispose-dept;
+  var available=Math.max(0,active-onLoan);
+  setTxt('Tot',total);
+  setTxt('Rep',repair);
+  setTxt('Dis',dispose);
+  setTxt('Dept',dept);
+  setTxt('Loan',onLoan);
+  setTxt('Rem',available);
+}
 function pfFillHmeAll(){
   var onLoanMap=(typeof getOnLoanByName==='function')?getOnLoanByName():{};
-  PF_HME_ROWS.forEach(function(r){
-    var units=(window._EQ_UNITS&&window._EQ_UNITS[r.invName])||[];
-    var setTxt=function(suffix,val){var el=document.getElementById('pf'+suffix+r.num);if(el)el.textContent=val;};
-    if(!units.length){
-      ['Tot','Rep','Dis','Dept','Loan','Rem'].forEach(function(s){setTxt(s,'');});   // ไม่พบในทะเบียน → เว้นว่าง ไม่เดา
-      return;
-    }
-    var repair=0,dispose=0,dept=0,vacant=0;
-    units.forEach(function(u){
-      if(u.status==='ซ่อม')repair++;
-      else if(u.status==='รอจำหน่าย')dispose++;
-      else if(u.status==='ใช้ประจำแผนก')dept++;
-      else if(u.status==='ว่าง')vacant++;
+  var _hid=_pfHmeHiddenGet();
+  PF_HME_ROWS.forEach(function(r){_pfFillHmeOne(r.num,_hid.indexOf(r.invName)>=0?'':r.invName,onLoanMap);});   // แถวที่ซ่อม → ล้างตัวเลข
+  pfHmeApplyHidden();
+  if(typeof pfFillHmeExtra==='function')pfFillHmeExtra(onLoanMap);
+}
+// ── 24 ธ.ค. 2569 รอบ 2: 4 แถวว่างที่เหลือ ให้ผู้ใช้เลือกชนิดเครื่องมือเอง (dropdown, sync ส่วนกลางผ่าน app_settings) ──
+var PF_HME_FIXED_NAMES=PF_HME_ROWS.map(function(r){return r.invName;});
+function _pfHmePicksGet(){try{var v=localStorage.getItem('meq_pf_hme_picks');var a=v?JSON.parse(v):null;if(!Array.isArray(a))a=[];while(a.length<4)a.push('');return a.slice(0,4);}catch(e){return ['','','',''];}}
+function _pfHmeLoanEverCounts(){
+  // นับจำนวนครั้งที่เคยยืม (ไม่รวม CANCELLED) ต่อชนิดเครื่องมือ จากประวัติทั้งหมด ไม่ใช่แค่ที่กำลังยืมอยู่ตอนนี้
+  var m={};
+  if(typeof expanded==='function'){
+    expanded().forEach(function(item){
+      if(item.status==='CANCELLED')return;
+      var n=S(item.eq&&item.eq.name);if(!n)return;
+      m[n]=(m[n]||0)+1;
     });
-    var total=units.length-vacant;
-    var onLoan=onLoanMap[r.invName]||0;
-    var active=total-repair-dispose-dept;
-    var available=Math.max(0,active-onLoan);
-    setTxt('Tot',total);
-    setTxt('Rep',repair);
-    setTxt('Dis',dispose);
-    setTxt('Dept',dept);
-    setTxt('Loan',onLoan);
-    setTxt('Rem',available);
+  }
+  return m;
+}
+function pfHmeExtraCandidates(forSlot){
+  var picks=_pfHmePicksGet();
+  var everCounts=_pfHmeLoanEverCounts();
+  return (EQL||[]).filter(function(name){
+    if(PF_HME_FIXED_NAMES.indexOf(name)>=0)return false;           // มีแถวคงที่อยู่แล้ว ไม่ต้องให้เลือกซ้ำ
+    var pickedElsewhere=picks.some(function(p,i){return i!==forSlot&&p===name;});
+    if(pickedElsewhere)return false;                                // กันเลือกซ้ำกันเองใน 4 ช่อง
+    if(!everCounts[name])return false;                               // ต้องเคยมียอดยืมอย่างน้อย 1 ครั้ง (ตามที่ยืนยัน)
+    return true;
   });
+}
+function pfHmeRenderPicks(){
+  var picks=_pfHmePicksGet();
+  for(var i=0;i<4;i++){
+    var sel=document.getElementById('pfHmePick'+i);if(!sel)continue;
+    var cur=picks[i]||'';
+    var opts=pfHmeExtraCandidates(i).slice();
+    if(cur&&opts.indexOf(cur)<0)opts.unshift(cur);   // กันเลือกที่เคยเลือกไว้หายไปจาก dropdown เอง (เช่น ยอดยืมที่เคยมีถูกลบออกจากประวัติ)
+    sel.className=cur?'':'pf-pick-empty';   // ช่องที่ยังไม่เลือก: ตอนพิมพ์ไม่ให้ข้อความ placeholder ออกกระดาษ
+    sel.innerHTML='<option value="">— เลือกชนิดเครื่องมือ —</option>'+opts.map(function(n){return '<option value="'+esc(n)+'"'+(n===cur?' selected':'')+'>'+esc(n)+'</option>';}).join('');
+  }
+}
+function pfHmePickChange(slot,val){
+  var picks=_pfHmePicksGet();
+  picks[slot]=val||'';
+  if(typeof saveConfig==='function')saveConfig('pf_hme_picks',picks);
+  pfHmeRenderPicks();
+  if(typeof pfFillHmeExtra==='function')pfFillHmeExtra();
+}
+// ── §PF-HME-HIDE: ซ่อน/แสดงแถวคงที่ (เก็บชื่อแถวที่ซ่อมใน config กลาง pf_hme_hidden sync ทุกเครื่อง) ──
+function _pfHmeHiddenGet(){try{var v=localStorage.getItem('meq_pf_hme_hidden');var a=v?JSON.parse(v):[];return Array.isArray(a)?a:[];}catch(e){return [];}}
+function pfHmeApplyHidden(){
+  var hid=_pfHmeHiddenGet();
+  PF_HME_ROWS.forEach(function(r){
+    var c=document.getElementById('pfTot'+r.num);var tr=c&&c.closest?c.closest('tr'):null;
+    if(tr)tr.classList.toggle('pf-hme-off',hid.indexOf(r.invName)>=0);
+  });
+}
+function pfHmeHideRender(){
+  var box=document.getElementById('pfHmeHideList');if(!box)return;
+  var hid=_pfHmeHiddenGet();
+  box.innerHTML=PF_HME_ROWS.map(function(r,i){
+    var shown=hid.indexOf(r.invName)<0;
+    return '<label style="display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid var(--bd);cursor:pointer;font-size:13px;color:var(--tx)">'
+      +'<input type="checkbox" '+(shown?'checked ':'')+'onchange="pfHmeHideToggle('+i+',this.checked)" style="width:18px;height:18px;padding:0;flex:none;cursor:pointer">'
+      +'<span>'+esc(r.invName)+'</span></label>';
+  }).join('');
+}
+function pfHmeHideOpen(){pfHmeHideRender();var m=document.getElementById('pfHmeHideModal');if(m)m.style.display='flex';}
+function pfHmeHideClose(){var m=document.getElementById('pfHmeHideModal');if(m)m.style.display='none';}
+function pfHmeHideToggle(i,show){
+  var r=PF_HME_ROWS[i];if(!r)return;
+  var hid=_pfHmeHiddenGet().filter(function(x){return x!==r.invName;});
+  if(!show)hid.push(r.invName);
+  if(typeof saveConfig==='function')saveConfig('pf_hme_hidden',hid);
+  pfFillHmeAll();
+}
+function pfFillHmeExtra(onLoanMap){
+  onLoanMap=onLoanMap||((typeof getOnLoanByName==='function')?getOnLoanByName():{});
+  var picks=_pfHmePicksGet();
+  for(var i=0;i<4;i++)_pfFillHmeOne(11+i,picks[i],onLoanMap);
 }
 // ── เพิ่ม/ลบแถวในตารางสรุปหน้าหลัง (stand by / HME / ตึก) ──
 function _pfSumSync(){
@@ -13694,7 +13799,16 @@ function _pfRebindAfterRestore(){
 // pfTot/pfRep/pfDis/pfDept/pfLoan)
 // สำคัญ: จำแยกเป็น 4 กลุ่มอิสระ (sb/hme/prob/sign) ไม่ใช่ list เดียวรวมกัน —
 // กันบั๊ก "แก้ตารางหนึ่งแล้วตำแหน่งของอีกตารางเลื่อน ค่าไปแปะผิดที่" ที่เคยเกิดมาแล้ว
-var PF_MANUAL_KEY='pf_manual_data_v4';   // v4: เปลี่ยนคอลัมน์ตาราง HME (เพิ่ม Total/ซ่อม/รอจำหน่าย/ForDept/ยืม
+var PF_MANUAL_KEY='pf_manual_data_v6';   // v6 (24 ธ.ค. 2569 รอบ 2): 4 แถวว่างที่เหลือของตาราง HME เปลี่ยนช่องชื่อ
+                                          // จาก contenteditable เป็น <select> (ไม่ใช่ manual cell แล้ว) จำนวนช่อง
+                                          // พิมพ์มือต่อแถวลดลงอีก ตำแหน่ง index ของช่อง "ไม่มีจ่าย" เลื่อน
+                                          // ข้อมูล v5 เดิมใช้ต่อไม่ได้ ต้องเริ่มจำใหม่
+                                          // v5: แถวว่างแถวแรกของตาราง HME ถูกเปลี่ยนเป็นแถว
+                                          // "Intermittent Pneumatic Compression" (6 ช่องกลางกลายเป็น auto มี id
+                                          // ไม่ใช่ manual แล้ว) จำนวนช่องพิมพ์มือต่อแถวลดลง ตำแหน่ง index ของ
+                                          // เซลล์แถวว่างที่เหลือ (ตัวที่ 2-5) จะเลื่อน ข้อมูล v4 เดิมใช้ต่อไม่ได้
+                                          // ต้องเริ่มจำใหม่ กันข้อมูลเก่าไปแปะผิดแถว (เคยเจอบั๊กคลาสนี้มาก่อน)
+                                          // v4: เปลี่ยนคอลัมน์ตาราง HME (เพิ่ม Total/ซ่อม/รอจำหน่าย/ForDept/ยืม
                                           // แทน "เสีย/รอจำหน่าย" เดิม) จำนวนช่องพิมพ์มือต่อแถวเปลี่ยน
                                           // ข้อมูล v3 เดิมใช้ต่อไม่ได้ ต้องเริ่มจำใหม่ (v3: เปลี่ยนโครงเก็บเป็นแยกตามตาราง)
 function _pfManualTables(){
@@ -14260,7 +14374,7 @@ window.loadEquipmentUnits=async function(){
   // โหลดเสร็จ ตารางจะว่างค้างไว้ (บั๊กเดิม เจอจริง 28 ก.ย. 2569) → เติมใหม่ทุกครั้งที่ทะเบียนโหลดเสร็จ
   // ถ้าหน้าพิมพ์ฟอร์มเคยเปิดแล้ว (pfFillHmeAll เขียนเฉพาะช่องตัวเลขอัตโนมัติ id pfTot/Rep/Dis/Dept/Loan/Rem)
   if(typeof _pfInited!=='undefined'&&_pfInited&&typeof pfFillHmeAll==='function'){
-    try{pfFillHmeAll();}catch(e){console.error('pfFillHmeAll:',e);}
+    try{if(typeof pfHmeRenderPicks==='function')pfHmeRenderPicks();pfFillHmeAll();}catch(e){console.error('pfFillHmeAll:',e);}
   }
 };
 
