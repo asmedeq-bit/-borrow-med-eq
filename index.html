@@ -13402,6 +13402,8 @@ function pfResetLayout(){
   if(typeof _pfFitBack==='function')_pfFitBack();
   if(typeof toast==='function')toast('รีเซ็ตเค้าโครงแล้ว','success');
 }
+var PF_BACK_BOTTOM_MM=4.2;   // ระยะเว้นล่างกระดาษหน้าหลังตอนพิมพ์ (มม.) ค่า 4.2 + ค่าเผื่อ 3px ในสูตร ≈ เว้นจริง 5 มม. (วัดด้วยเบราว์เซอร์จริงแล้ว) — ถ้าเครื่องพิมพ์ตัดขอบล่างให้เพิ่มค่านี้ทีละ 1-2
+var PF_BACK_PADTOP_MM=4;   // ต้องเท่ากับ padding-top ของ .pf-sheet ใน @media print
 function _pfFitBack(){
   // บีบหน้าหลังให้พอดี 1 หน้า A4 แนวนอน — คุมทั้งตารางยืม-คืน + ตารางสรุป + ลายเซ็น ไม่ให้ลายเซ็นหลุด
   var fit=document.getElementById('pfBackFit');
@@ -13412,9 +13414,13 @@ function _pfFitBack(){
   if(!topBody)return;
   var mm=_pfMM();
   var A4_H=210*mm;
-  var padTop=parseFloat(getComputedStyle(sheet).paddingTop)||0;
-  var padBottom=parseFloat(getComputedStyle(sheet).paddingBottom)||0;
-  var avail=A4_H - padTop - padBottom - (fit.offsetTop - padTop) - 3;
+  // §PF-BACK-BOTTOM (28 ธ.ค. 2569): วัดตามสภาพ "ตอนพิมพ์จริง" — เดิมวัดบนจอที่ยังมีปุ่ม +/- (หายตอนพิมพ์) และขอบบน 5mm
+  // (ตอนพิมพ์ 4mm) ทำให้เหลือที่ว่างล่างกระดาษ ~2.7 ซม. → ซ่อนปุ่มชั่วคราวระหว่างวัด + ใช้ขอบบน/ล่างตามค่าพิมพ์จริง
+  var _rb=sheet.querySelectorAll('.pf-rowbtns'),_rbOld=[];
+  for(var _i=0;_i<_rb.length;_i++){_rbOld.push(_rb[_i].style.display);_rb[_i].style.display='none';}
+  var padTopScr=parseFloat(getComputedStyle(sheet).paddingTop)||0;
+  var titleH=fit.offsetTop - padTopScr;   // ความสูงส่วนหัว (ชื่อแบบฟอร์ม) เหนือ pf-fit
+  var avail=(210-PF_BACK_BOTTOM_MM)*mm - PF_BACK_PADTOP_MM*mm - titleH - 3;
 
   // ── ทำ 3 บล็อกสรุปสูงเท่ากัน "และ" ทุกแถวในทุกบล็อกสูงเท่ากันจริง (ไม่ใช่แค่บล็อกรวมเท่ากัน) ──
   // เดิม: กระจายส่วนต่างหารด้วยจำนวนแถวของแต่ละบล็อก → บล็อกที่มีแถวเยอะ (15) ได้ส่วนเพิ่ม
@@ -13478,6 +13484,7 @@ function _pfFitBack(){
   // ── fallback: ถ้ายังเกิน (เนื้อหาคงที่ใหญ่มาก) → scale ทั้ง fit กันลายเซ็นหลุด ──
   var actual=fit.scrollHeight;
   if(actual>avail && avail>0)fit.style.transform='scaleY('+(avail/actual).toFixed(4)+')';
+  for(var _j=0;_j<_rb.length;_j++)_rb[_j].style.display=_rbOld[_j];   // คืนปุ่ม +/- บนจอ (ก่อนวาด resizer ตามเลย์เอาต์บนจอ)
   _pfDrawAllColResizers();
   _pfDrawBlockResizers();
 }
