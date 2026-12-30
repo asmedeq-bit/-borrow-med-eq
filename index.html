@@ -2800,15 +2800,6 @@ function toggleTheme(){
   .pf-blkrz:hover,.pf-blkrz.dragging{background:rgba(220,38,38,.35)}
   @media print{#pfBlockResizers{display:none!important}}
   /* §PF-HME-HIDE (24 ธ.ค. 2569): แถวที่ถูกซ่อมในตาราง สรุปเครื่องมือแพทย์ = ทำให้ว่าง ไม่ลบแถว (ความสูงบล็อกไม่เปลี่ยน) */
-  /* §PF-SCREEN-WYSIWYG (29 ธ.ค. 2569): หน้าหลังบนจอ = ตอนพิมพ์ (กรอบ 209mm ขอบ 4/6/2mm) — เดิม scaleY ย่อแต่กรอบจอสูงตามก่อนย่อ (311mm) เห็นช่องว่างล่าง ~92mm
-     ปุ่ม +/- ในกระดาษซ่อนไว้ (ตอนพิมพ์ก็ไม่ออก) แล้วย้ายไปแถบ .pf-rowedit เหนือกระดาษแทน */
-  #pg-print .pf-sheet:last-child{height:209mm;min-height:0;max-height:209mm;padding:4mm 6mm 2mm 6mm;overflow:hidden}
-  #pg-print .pf-rowbtns{display:none!important}
-  .pf-rowedit{width:297mm;max-width:100%;box-sizing:border-box;margin:0 auto 6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:6px 10px;background:var(--s1);border:1px solid var(--bd);border-radius:8px;font-size:12px;color:var(--tx)}
-  .pf-rowedit .grp{display:inline-flex;align-items:center;gap:5px}
-  .pf-rowedit .grp b{font-weight:700;color:var(--mu);margin-right:2px}
-  .pf-rowedit button{padding:3px 10px!important;font-size:11.5px!important}
-  @media print{#pg-print .pf-rowedit{display:none!important}}
   tr.pf-hme-off td{opacity:.3}
   select[id^="pfHmePick"]{max-width:100%}
   select[id^="pfHmePick"] option{background:#fff;color:#111}   /* รายการใน dropdown (จอคอม): พื้นขาวตัวดำ ไม่ให้ชนกับกฎกลาง select option{background:var(--s1)} ที่เป็นพื้นเข้ม */
@@ -2916,14 +2907,6 @@ function toggleTheme(){
       </div>
     </div>
 
-    <!-- §PF-SCREEN-WYSIWYG: แถบเพิ่ม/ลดแถวหน้าหลัง (อยู่นอกกระดาษ ไม่พิมพ์ ไม่กินพื้นที่ในกระดาษ) -->
-  <div class="pf-rowedit" id="pfRowEdit">
-    <span style="font-weight:700">✏️ เพิ่ม/ลดแถวหน้าหลัง</span>
-    <span class="grp"><b>ตารางยืม-คืน (บน)</b><button style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;font-size:12px;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid #10b981;background:#e6f7f1;color:#0a6b4f" onclick="pfBackAppend()" title="เพิ่มแถวท้ายตารางตารางยืม-คืน (บน)">＋ เพิ่มแถว</button><button style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;font-size:12px;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid #ef4444;background:#fdecec;color:#a12a2a" onclick="pfBackRemoveLast()" title="ลบแถวท้ายตารางตารางยืม-คืน (บน)">－ ลดแถว</button></span>
-    <span class="grp"><b>สรุปยอดฯ/stand by</b><button style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;font-size:12px;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid #10b981;background:#e6f7f1;color:#0a6b4f" onclick="pfSumAdd('sb')" title="เพิ่มแถวท้ายตารางสรุปยอดฯ/stand by">＋ เพิ่มแถว</button><button style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;font-size:12px;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid #ef4444;background:#fdecec;color:#a12a2a" onclick="pfSumDel('sb')" title="ลบแถวท้ายตารางสรุปยอดฯ/stand by">－ ลดแถว</button></span>
-    <span class="grp"><b>สรุปเครื่องมือแพทย์</b><button style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;font-size:12px;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid #10b981;background:#e6f7f1;color:#0a6b4f" onclick="pfSumAdd('hme')" title="เพิ่มแถวท้ายตารางสรุปเครื่องมือแพทย์">＋ เพิ่มแถว</button><button style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;font-size:12px;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid #ef4444;background:#fdecec;color:#a12a2a" onclick="pfSumDel('hme')" title="ลบแถวท้ายตารางสรุปเครื่องมือแพทย์">－ ลดแถว</button><button style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;font-size:12px;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid #0284c7;background:#e8f4fd;color:#0b5a8a" onclick="pfHmeHideOpen()" title="ซ่อน/แสดงแถวในตาราง สรุปเครื่องมือแพทย์ (ซ่อน = แถวว่าง ไม่พิมพ์ข้อความ)">👁 ซ่อน/แสดงแถว</button></span>
-    <span class="grp"><b>การใช้ HME/ปัญหา</b><button style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;font-size:12px;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid #10b981;background:#e6f7f1;color:#0a6b4f" onclick="pfSumAdd('prob')" title="เพิ่มแถวท้ายตารางการใช้ HME/ปัญหา">＋ เพิ่มแถว</button><button style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;font-size:12px;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid #ef4444;background:#fdecec;color:#a12a2a" onclick="pfSumDel('prob')" title="ลบแถวท้ายตารางการใช้ HME/ปัญหา">－ ลดแถว</button></span>
-  </div>
     <!-- ═══ หน้าหลัง ═══ -->
     <div class="pf-sheet">
       <div class="pf-code"><span contenteditable>FM-CS-02-005-R02</span><br><span contenteditable>1 ก.ค. 2567</span></div>
@@ -13419,8 +13402,6 @@ function pfResetLayout(){
   if(typeof _pfFitBack==='function')_pfFitBack();
   if(typeof toast==='function')toast('รีเซ็ตเค้าโครงแล้ว','success');
 }
-var PF_BACK_BOTTOM_MM=4.2;   // ระยะเว้นล่างกระดาษหน้าหลังตอนพิมพ์ (มม.) ค่า 4.2 + ค่าเผื่อ 3px ในสูตร ≈ เว้นจริง 5 มม. (วัดด้วยเบราว์เซอร์จริงแล้ว) — ถ้าเครื่องพิมพ์ตัดขอบล่างให้เพิ่มค่านี้ทีละ 1-2
-var PF_BACK_PADTOP_MM=4;   // ต้องเท่ากับ padding-top ของ .pf-sheet ใน @media print
 function _pfFitBack(){
   // บีบหน้าหลังให้พอดี 1 หน้า A4 แนวนอน — คุมทั้งตารางยืม-คืน + ตารางสรุป + ลายเซ็น ไม่ให้ลายเซ็นหลุด
   var fit=document.getElementById('pfBackFit');
@@ -13431,13 +13412,9 @@ function _pfFitBack(){
   if(!topBody)return;
   var mm=_pfMM();
   var A4_H=210*mm;
-  // §PF-BACK-BOTTOM (28 ธ.ค. 2569): วัดตามสภาพ "ตอนพิมพ์จริง" — เดิมวัดบนจอที่ยังมีปุ่ม +/- (หายตอนพิมพ์) และขอบบน 5mm
-  // (ตอนพิมพ์ 4mm) ทำให้เหลือที่ว่างล่างกระดาษ ~2.7 ซม. → ซ่อนปุ่มชั่วคราวระหว่างวัด + ใช้ขอบบน/ล่างตามค่าพิมพ์จริง
-  var _rb=sheet.querySelectorAll('.pf-rowbtns'),_rbOld=[];
-  for(var _i=0;_i<_rb.length;_i++){_rbOld.push(_rb[_i].style.display);_rb[_i].style.display='none';}
-  var padTopScr=parseFloat(getComputedStyle(sheet).paddingTop)||0;
-  var titleH=fit.offsetTop - padTopScr;   // ความสูงส่วนหัว (ชื่อแบบฟอร์ม) เหนือ pf-fit
-  var avail=(210-PF_BACK_BOTTOM_MM)*mm - PF_BACK_PADTOP_MM*mm - titleH - 3;
+  var padTop=parseFloat(getComputedStyle(sheet).paddingTop)||0;
+  var padBottom=parseFloat(getComputedStyle(sheet).paddingBottom)||0;
+  var avail=A4_H - padTop - padBottom - (fit.offsetTop - padTop) - 3;
 
   // ── ทำ 3 บล็อกสรุปสูงเท่ากัน "และ" ทุกแถวในทุกบล็อกสูงเท่ากันจริง (ไม่ใช่แค่บล็อกรวมเท่ากัน) ──
   // เดิม: กระจายส่วนต่างหารด้วยจำนวนแถวของแต่ละบล็อก → บล็อกที่มีแถวเยอะ (15) ได้ส่วนเพิ่ม
@@ -13501,7 +13478,6 @@ function _pfFitBack(){
   // ── fallback: ถ้ายังเกิน (เนื้อหาคงที่ใหญ่มาก) → scale ทั้ง fit กันลายเซ็นหลุด ──
   var actual=fit.scrollHeight;
   if(actual>avail && avail>0)fit.style.transform='scaleY('+(avail/actual).toFixed(4)+')';
-  for(var _j=0;_j<_rb.length;_j++)_rb[_j].style.display=_rbOld[_j];   // คืนปุ่ม +/- บนจอ (ก่อนวาด resizer ตามเลย์เอาต์บนจอ)
   _pfDrawAllColResizers();
   _pfDrawBlockResizers();
 }
