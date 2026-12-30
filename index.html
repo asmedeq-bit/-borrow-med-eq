@@ -2765,6 +2765,8 @@ function toggleTheme(){
   /* ── กระดาษ A4 แนวนอน (landscape) ── */
   .pf-sheet{width:297mm;min-height:210mm;background:#fff;color:#111;margin:0 auto 18px;padding:5mm 6mm;position:relative;font-family:'Sarabun',sans-serif}
   .pf-fit{transform-origin:top left;position:relative}
+  /* §PF-BACK-ANCHOR (30 ธ.ค. 2569): หน้า 2 ยึดก้นตาราง/ลายเซ็นกับขอบล่างกระดาษ (เว้น 5 มม.) ด้วย CSS — ต่อให้คำนวณอัตราบีบพลาด ช่องว่างก็ไม่ไปโผล่ขอบล่าง */
+  #pg-print #pfBackFit{position:absolute;left:6mm;right:6mm;bottom:4mm;transform-origin:bottom left}
   .pf-code{position:absolute;top:4mm;right:6mm;text-align:right;font-size:8.5px;line-height:1.4;color:#111}
   .pf-title{text-align:center;font-weight:700;font-size:13px;margin-bottom:4px;color:#111}
   .pf-title [contenteditable]{outline:none}
@@ -13436,8 +13438,7 @@ function pfResetLayout(){
   if(typeof _pfFitBack==='function')_pfFitBack();
   if(typeof toast==='function')toast('รีเซ็ตเค้าโครงแล้ว','success');
 }
-var PF_BACK_BOTTOM_MM=4.2;   // ระยะเว้นล่างกระดาษหน้าหลังตอนพิมพ์ (มม.) ค่า 4.2 + ค่าเผื่อ 3px ในสูตร ≈ เว้นจริง 5 มม. (วัดด้วยเบราว์เซอร์จริงแล้ว) — ถ้าเครื่องพิมพ์ตัดขอบล่างให้เพิ่มค่านี้ทีละ 1-2
-var PF_BACK_PADTOP_MM=4;   // ต้องเท่ากับ padding-top ของ .pf-sheet ใน @media print
+var PF_BACK_BOTTOM_MM=5;   // ระยะจากก้นตาราง/ลายเซ็นหน้า 2 ถึงขอบกระดาษ (มม.) — ถ้าเครื่องพิมพ์ตัดขอบล่างให้เพิ่มทีละ 1
 function _pfFitBack(){
   // บีบหน้าหลังให้พอดี 1 หน้า A4 แนวนอน — คุมทั้งตารางยืม-คืน + ตารางสรุป + ลายเซ็น ไม่ให้ลายเซ็นหลุด
   var fit=document.getElementById('pfBackFit');
@@ -13452,9 +13453,13 @@ function _pfFitBack(){
   // (ตอนพิมพ์ 4mm) ทำให้เหลือที่ว่างล่างกระดาษ ~2.7 ซม. → ซ่อนปุ่มชั่วคราวระหว่างวัด + ใช้ขอบบน/ล่างตามค่าพิมพ์จริง
   var _rb=sheet.querySelectorAll('.pf-rowbtns'),_rbOld=[];
   for(var _i=0;_i<_rb.length;_i++){_rbOld.push(_rb[_i].style.display);_rb[_i].style.display='none';}
-  var padTopScr=parseFloat(getComputedStyle(sheet).paddingTop)||0;
-  var titleH=fit.offsetTop - padTopScr;   // ความสูงส่วนหัว (ชื่อแบบฟอร์ม) เหนือ pf-fit
-  var avail=(210-PF_BACK_BOTTOM_MM)*mm - PF_BACK_PADTOP_MM*mm - titleH - 3;
+  // กรอบบนจอ = ตอนพิมพ์ (สูง 209 มม.) · ก้นกล่องยึดที่ 210-PF_BACK_BOTTOM_MM · พื้นที่ใช้ได้ = จากใต้หัวแบบฟอร์มถึงก้นกล่อง
+  fit.style.bottom=(PF_BACK_BOTTOM_MM-1)+'mm';
+  var title=sheet.querySelector('.pf-btitle');
+  var titleBottom=title.offsetTop+title.offsetHeight+4;   // 4px = margin ใต้หัว
+  var code=sheet.querySelector('.pf-code');   // เลขแบบฟอร์มมุมขวา 2 บรรทัด ยาวลงมาต่ำกว่าหัว — กันไม่ให้ทับหัวตาราง
+  if(code)titleBottom=Math.max(titleBottom,code.offsetTop+code.offsetHeight+2);
+  var avail=(210-PF_BACK_BOTTOM_MM)*mm - titleBottom;
 
   // ── ทำ 3 บล็อกสรุปสูงเท่ากัน "และ" ทุกแถวในทุกบล็อกสูงเท่ากันจริง (ไม่ใช่แค่บล็อกรวมเท่ากัน) ──
   // เดิม: กระจายส่วนต่างหารด้วยจำนวนแถวของแต่ละบล็อก → บล็อกที่มีแถวเยอะ (15) ได้ส่วนเพิ่ม
@@ -13506,7 +13511,7 @@ function _pfFitBack(){
 
   // ── บีบตารางยืม-คืนด้านบนให้พื้นที่รวมพอดี ──
   var topTbl=topBody.closest('table');
-  var fixedH=fit.scrollHeight - topTbl.getBoundingClientRect().height;  // สรุป+ลายเซ็น
+  var fixedH=fit.offsetHeight - topTbl.getBoundingClientRect().height;  // สรุป+ลายเซ็น
   var topRows=topBody.children.length;
   var topThead=topTbl.querySelector('thead');
   var topHeadH=topThead?topThead.getBoundingClientRect().height:0;
@@ -13516,7 +13521,7 @@ function _pfFitBack(){
   for(var i=0;i<topRows;i++)topBody.children[i].style.height=rowH.toFixed(2)+'px';
 
   // ── fallback: ถ้ายังเกิน (เนื้อหาคงที่ใหญ่มาก) → scale ทั้ง fit กันลายเซ็นหลุด ──
-  var actual=fit.scrollHeight;
+  var actual=fit.offsetHeight;
   if(actual>avail && avail>0)fit.style.transform='scaleY('+(avail/actual).toFixed(4)+')';
   for(var _j=0;_j<_rb.length;_j++)_rb[_j].style.display=_rbOld[_j];   // คืนปุ่ม +/- บนจอ (ก่อนวาด resizer ตามเลย์เอาต์บนจอ)
   _pfDrawAllColResizers();
