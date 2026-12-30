@@ -2776,7 +2776,7 @@ function toggleTheme(){
   table.pf th{font-weight:600;font-size:9.5px;background:#f2f2f2}
   table.pf td[contenteditable]:focus,table.pf th[contenteditable]:focus,.pf-title [contenteditable]:focus,.pf-btitle [contenteditable]:focus{outline:2px solid #0284c7;outline-offset:-2px;background:#eef7ff}
   table.pf td.tl{text-align:left;padding-left:3px}
-  #pg-print .pf-sheet:first-child table.pf td.tl{word-spacing:6px}
+  #pg-print .pf-sheet:first-child table.pf td.tl,#pg-print .pf-cont table.pf td.tl{word-spacing:6px}
   table.pf td.rn{font-weight:600}
   .pf-sec{background:#e0e0e0;font-weight:700}
   .pf-vs{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700}
@@ -2805,6 +2805,14 @@ function toggleTheme(){
   /* §PF-SCREEN-WYSIWYG (29 ธ.ค. 2569): หน้าหลังบนจอ = ตอนพิมพ์ (กรอบ 209mm ขอบ 4/6/2mm) — เดิม scaleY ย่อแต่กรอบจอสูงตามก่อนย่อ (311mm) เห็นช่องว่างล่าง ~92mm
      ปุ่ม +/- ในกระดาษซ่อนไว้ (ตอนพิมพ์ก็ไม่ออก) แล้วย้ายไปแถบ .pf-rowedit เหนือกระดาษแทน */
   #pg-print .pf-sheet{height:209mm;min-height:0;max-height:209mm;padding:4mm 6mm 2mm 6mm;overflow:hidden}   /* §PF-FRONT-WYSIWYG: หน้า 1 ใช้กรอบเดียวกับหน้า 2 (จอ = ตอนพิมพ์) */
+  @media screen{   /* หลายแผ่น: บนจอแสดงยาวครบทุกแถว มีเส้นแดงบอกจุดขึ้นแผ่นใหม่ */
+    #pg-print .pf-sheet.pf-multi{height:auto;min-height:209mm;max-height:none;overflow:visible}
+    #pg-print .pf-multi tr.pf-pgstart td{box-shadow:inset 0 3px 0 #dc2626}
+  }
+  @media print{
+    #pg-print tr.pf-over{display:none!important}
+    #pg-print .pf-sheet.pf-cont{page-break-before:always}
+  }
   #pg-print .pf-measuring .pf-actcol{display:none!important}   /* ตอนวัด/บีบแถว: ซ่อนคอลัมน์ปุ่มชั่วคราว ให้ตัดบรรทัดเหมือนตอนพิมพ์ */
   /* §PF-FRONT-BTNS: ปุ่ม ▲▼＋－ หน้า 1 ลอยทับ ไม่ดันความสูงแถว (เดิมปุ่มสูง 20px ทำให้แถวบนจอสูงกว่าตอนพิมพ์ → วัดบีบผิด) · โผล่เมื่อชี้แถว */
   #pg-print td.pf-actcol{position:relative;overflow:visible!important;padding:0!important;height:0}
@@ -12952,6 +12960,7 @@ function _pfFrontRow(i,d){
   return h+'</tr>';
 }
 function _pfRenumFront(){
+  _pfMarkPages();
   var b=document.getElementById('pfFront');if(!b)return;
   for(var i=0;i<b.children.length;i++){
     var rn=b.children[i].querySelector('td.rn');if(rn)rn.textContent=i+1;
@@ -13072,6 +13081,41 @@ function _pfMM(){
   document.body.appendChild(d);var px=d.getBoundingClientRect().height/100;d.remove();return px;
 }
 var PF_FRONT_BOTTOM_MM=5;   // ระยะเว้นล่างสุดของตารางหน้า 1 ถึงขอบกระดาษ (มม.) — ปรับได้ (เครื่องพิมพ์ส่วนใหญ่พิมพ์ได้ถึง ~4 มม.)
+// §PF-FRONT-PAGES (30 ธ.ค. 2569): แผ่นที่ 1 ขึ้นแผ่นใหม่ทุก PF_FRONT_PER_PAGE แถว
+// บนจอยังเป็นตารางเดียว (#pfFront) เพื่อไม่กระทบการแก้ไข/ไฮไลต์/ข้อมูลกรอกมือ · แยกแผ่นจริงเฉพาะตอนพิมพ์ (beforeprint) แล้วคืนสภาพ (afterprint)
+var PF_FRONT_PER_PAGE=80;
+function _pfMarkPages(){
+  var b=document.getElementById('pfFront');if(!b)return;
+  var sheet=b.closest('.pf-sheet'),n=b.children.length;
+  if(sheet)sheet.classList.toggle('pf-multi',n>PF_FRONT_PER_PAGE);
+  for(var i=0;i<n;i++)b.children[i].classList.toggle('pf-pgstart',i>0&&i%PF_FRONT_PER_PAGE===0);
+}
+function _pfUnsplitFront(){
+  var cl=document.querySelectorAll('#pg-print .pf-cont');for(var i=0;i<cl.length;i++)cl[i].remove();
+  var ov=document.querySelectorAll('#pg-print tr.pf-over');for(var j=0;j<ov.length;j++)ov[j].classList.remove('pf-over');
+  _pfMarkPages();
+}
+function _pfSplitFront(){
+  _pfUnsplitFront();
+  var b=document.getElementById('pfFront');if(!b)return;
+  var sheet=b.closest('.pf-sheet'),total=b.children.length,per=PF_FRONT_PER_PAGE;
+  if(!sheet||total<=per||sheet.style.display==='none')return;   // พิมพ์เฉพาะหน้า 2 → ไม่ต้องแบ่ง
+  var prev=sheet;
+  for(var c=per;c<total;c+=per){
+    var cl=sheet.cloneNode(true);
+    cl.classList.add('pf-cont');cl.classList.remove('pf-multi');
+    var rows=Array.prototype.slice.call(cl.querySelector('#pfFront').children);
+    for(var i=0;i<rows.length;i++){if(i<c||i>=c+per)rows[i].remove();else rows[i].classList.remove('pf-pgstart');}
+    var rz=cl.querySelectorAll('[id^="pfColResizers"]');for(var r=0;r<rz.length;r++)rz[r].remove();
+    var ids=cl.querySelectorAll('[id]');for(var k=0;k<ids.length;k++)ids[k].removeAttribute('id');   // กัน id ซ้ำ
+    var title=cl.querySelector('.pf-title');if(title)title.appendChild(document.createTextNode(' (ต่อ)'));
+    prev.after(cl);prev=cl;
+  }
+  for(var m=per;m<total;m++)b.children[m].classList.add('pf-over');
+  sheet.classList.remove('pf-multi');
+}
+window.addEventListener('beforeprint',_pfSplitFront);
+window.addEventListener('afterprint',_pfUnsplitFront);
 function _pfFitFront(){
   // บีบตารางหน้าหน้าให้พอดี 1 หน้า A4 แนวนอน — ใช้ความสูงแถวจริง (px) ไม่ใช้ transform
   // §PF-FRONT-FIT (30 ธ.ค. 2569): วัดความสูงจริงของตารางหลังตั้งแถว แล้วบีบซ้ำจนก้นตาราง = 210มม.-PF_FRONT_BOTTOM_MM
@@ -13081,10 +13125,10 @@ function _pfFitFront(){
   var sheet=fit?fit.closest('.pf-sheet'):null;
   if(!fit||!sheet)return;
   fit.style.transform='';
-  var rows=b.children.length;if(!rows)return;
+  var total=b.children.length;if(!total)return;
+  var rows=Math.min(total,PF_FRONT_PER_PAGE);   // แถวต่อแผ่น (มากกว่านี้ขึ้นแผ่นใหม่)
   sheet.classList.add('pf-measuring');
   var mm=_pfMM();
-  var table=fit.querySelector('table')||fit;
   var sTop=sheet.getBoundingClientRect().top;
   var target=(210-PF_FRONT_BOTTOM_MM)*mm;              // ก้นตารางต้องไม่เกินจุดนี้ (วัดจากขอบบนกระดาษ)
   var thead=fit.querySelector('thead');
@@ -13094,13 +13138,21 @@ function _pfFitFront(){
   function apply(rowH){
     // ขนาดตัวอักษรเลื่อนตามความสูงแถวแบบต่อเนื่อง (แถวจริง ≈ ตัวอักษร×1.17 + เส้น 1px) ไม่ให้ตัวอักษรดันแถวสูงเกินที่ตั้ง
     fs=Math.max(5.5,Math.min(10,(rowH-1)/1.17));
-    for(var i=0;i<rows;i++){
+    for(var i=0;i<total;i++){
       b.children[i].style.height=rowH.toFixed(2)+'px';
       var cells=b.children[i].children;
       for(var c=0;c<cells.length;c++)cells[c].style.fontSize=fs.toFixed(2)+'px';
     }
   }
-  function over(){return table.getBoundingClientRect().bottom-sTop-target;}   // บวก = ล้นเกินเป้า
+  function over(){   // บวก = ล้นเกินเป้า — ดูทุกแผ่น (แต่ละแผ่นมีหัวตารางเดียวกัน) เอาแผ่นที่สูงสุด
+    var worst=-1e9;
+    for(var c=0;c<total;c+=PF_FRONT_PER_PAGE){
+      var last=Math.min(c+PF_FRONT_PER_PAGE,total)-1;
+      var h=b.children[last].getBoundingClientRect().bottom-b.children[c].getBoundingClientRect().top;
+      worst=Math.max(worst,topY+headH+h+0.5-target);
+    }
+    return worst;
+  }
   apply(hi);
   if(over()>0.3){
     // ค้นหาแบบแบ่งครึ่ง: หาแถวสูงสุดที่ก้นตารางไม่เกินเป้า (วัดความสูงจริงหลังตัดบรรทัด)
@@ -13111,6 +13163,7 @@ function _pfFitFront(){
     apply(lo);
   }
   sheet.classList.remove('pf-measuring');
+  _pfMarkPages();
   _pfDrawAllColResizers();
 }
 // ═══════════ ปรับความกว้างคอลัมน์ตารางบน (ลากแบบ Excel) — รองรับหลายตารางด้วย config เดียว ═══════════
